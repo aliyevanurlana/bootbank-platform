@@ -7,21 +7,17 @@ import { LoginPageAntD } from "./pages/auth/LoginPageAntD";
 import { OTPPageAntD } from "./pages/auth/OTPPageAntD";
 import { ForgotPasswordPageAntD } from "./pages/auth/ForgotPasswordPageAntD";
 import { WelcomePageAntD } from "./pages/WelcomePageAntD";
-// TODO: Import your module pages here
-// import { CardsDashboardAntD } from "./pages/cards/CardsDashboardAntD";
+import { CardsDashboard } from "./pages/cards/CardsDashboard";
+import { MyCards } from "./pages/cards/MyCards";
+import { Transactions } from "./pages/cards/Transactions";
+import { DepositsDashboard } from "./pages/deposits/DepositsDashboard";
+import { MyDeposits } from "./pages/deposits/MyDeposits";
+import { OpenDeposit } from "./pages/deposits/OpenDeposit";
+import { CreditDashboard } from "./pages/credit/CreditDashboard";
+import { LoanApplication } from "./pages/credit/LoanApplication";
 import { MyLoans } from "./pages/credit/MyLoans";
-import { CardsDashboard } from "./pages/cards/CardDashboardAntD";
+import { LoanCalculator } from "./pages/credit/LoanCalculator";
 import { antdTheme } from './theme/antd-config';
-
-// Placeholder component for pages not yet built
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div style={{ padding: 40, textAlign: 'center' }}>
-      <h2>{title}</h2>
-      <p style={{ color: 'rgba(0,0,0,0.45)' }}>Bu səhifə hələ yaradılmayıb. Siz bunu yaradacaqsınız!</p>
-    </div>
-  );
-}
 
 function AuthRedirect() {
   const { isAuthenticated } = useAuth();
@@ -51,23 +47,20 @@ export default function AppAntD() {
               <Route path="welcome" element={<WelcomePageAntD />} />
 
               {/* === CARDS MODULE === */}
-              {/* TODO: CardMasters — bu route-ları öz komponentlərinizlə əvəz edin */}
               <Route path="cards" element={<CardsDashboard />} />
-              <Route path="cards/my-cards" element={<PlaceholderPage title="My Cards" />} />
-              <Route path="cards/transactions" element={<PlaceholderPage title="Transactions" />} />
+              <Route path="cards/my-cards" element={<MyCards />} />
+              <Route path="cards/transactions" element={<Transactions />} />
 
               {/* === DEPOSITS MODULE === */}
-              {/* TODO: DepositGuardians — bu route-ları öz komponentlərinizlə əvəz edin */}
-              <Route path="deposits" element={<PlaceholderPage title="Deposits Dashboard" />} />
-              <Route path="deposits/my-deposits" element={<PlaceholderPage title="My Deposits" />} />
-              <Route path="deposits/open" element={<PlaceholderPage title="Open Deposit" />} />
+              <Route path="deposits" element={<DepositsDashboard />} />
+              <Route path="deposits/my-deposits" element={<MyDeposits />} />
+              <Route path="deposits/open" element={<OpenDeposit />} />
 
               {/* === CREDIT MODULE === */}
-              {/* TODO: LoanArchitects — bu route-ları öz komponentlərinizlə əvəz edin */}
-              <Route path="credit" element={<PlaceholderPage title="Credit Dashboard" />} />
-              <Route path="credit/apply" element={<PlaceholderPage title="Loan Application" />} />
-<Route path="credit/my-loans" element={<MyLoans />} />
-              <Route path="credit/calculator" element={<PlaceholderPage title="Loan Calculator" />} />
+              <Route path="credit" element={<CreditDashboard />} />
+              <Route path="credit/apply" element={<LoanApplication />} />
+              <Route path="credit/my-loans" element={<MyLoans />} />
+              <Route path="credit/calculator" element={<LoanCalculator />} />
             </Route>
           </Routes>
         </BrowserRouter>
